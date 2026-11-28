@@ -70,6 +70,11 @@ summary:focus-visible {
   outline: 3px solid #8965ed;
   outline-offset: 4px;
 }
+pre:focus-visible,
+.lightbox-scroll:focus-visible {
+  outline: 3px solid #8965ed;
+  outline-offset: -3px;
+}
 button:disabled {
   cursor: default;
 }
@@ -783,6 +788,7 @@ img {
 .lightbox-scroll {
   max-height: calc(94dvh - 56px);
   overflow: auto;
+  overscroll-behavior: contain;
 }
 .lightbox-scroll img {
   width: 100%;
@@ -812,9 +818,12 @@ body.dialog-open {
     animation-delay: 0.26s;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
   .pan-hint {
     display: block;
+  }
+  .lightbox-scroll img {
+    min-width: 1320px;
   }
 }
 @media (max-width: 1040px) {
@@ -1016,9 +1025,6 @@ body.dialog-open {
   }
   .footer nav {
     gap: 14px;
-  }
-  .lightbox-scroll img {
-    min-width: 850px;
   }
 }
 @media (max-width: 410px) {

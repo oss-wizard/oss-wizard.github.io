@@ -225,7 +225,7 @@
               설치된 npm 패키지가 있고 lockfile이 없는 디렉터리는 설치 패키지
               탐색 옵션을 추가합니다.
             </p>
-            <pre><code># 컨테이너 이미지를 CycloneDX JSON으로 저장
+            <pre tabindex="0" role="region" aria-label="Syft 명령 예시"><code># 컨테이너 이미지를 CycloneDX JSON으로 저장
 syft scan my-app:1.0 -o cyclonedx-json=sbom.cdx.json
 
 # 설치 디렉터리에서 node_modules도 조사해 SPDX JSON으로 저장
@@ -584,7 +584,7 @@ syft scan dir:./app --select-catalogers +javascript-package-cataloger \
           <svg class="i"><use href="../assets/icons.svg#close" /></svg>
         </button>
       </div>
-      <div class="lightbox-scroll"><img id="dialog-image" alt="" /></div>
+      <div class="lightbox-scroll" role="region" aria-label="확대한 제품 화면" tabindex="0"><img id="dialog-image" alt="" /></div>
     </dialog>
   </body>
 </html>
