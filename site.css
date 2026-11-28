@@ -127,6 +127,16 @@ img {
   border-bottom: 1px solid #ffffff19;
   backdrop-filter: blur(12px);
 }
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: linear-gradient(90deg, #a98aff, var(--lime));
+  transform-origin: left;
+  transform: scaleX(var(--read-progress, 0));
+  pointer-events: none;
+}
 .header-inner,
 .footer-inner,
 .strip-inner,
@@ -289,6 +299,11 @@ img {
   position: relative;
   isolation: isolate;
 }
+.hero-motion-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .stack-diagram {
   position: absolute;
   top: 50%;
@@ -369,6 +384,12 @@ img {
   padding: clamp(62px, 6.4vw, 100px) 0;
   scroll-margin-top: 6px;
 }
+/* These containers give each scroll item a stable layout origin while it moves. */
+.tour > .wrap,
+.features > .wrap,
+.guide-callout > .wrap,
+.feature-grid,
+.role-shortcuts { position: relative; }
 .section-head {
   display: flex;
   align-items: flex-end;
@@ -782,7 +803,7 @@ img {
 }
 .role-shortcuts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .role-shortcuts a {
@@ -798,6 +819,7 @@ img {
 .role-shortcuts a:focus-visible { background: #3d2d51; border-color: #c5a7f1; }
 .role-shortcuts .i { margin-bottom: 10px; color: var(--lavender); }
 .role-shortcuts strong { font-size: 1.12rem; }
+.role-shortcuts small { color: #d4bffa; font-size: 0.82rem; font-weight: 570; white-space: nowrap; }
 .role-shortcuts span { color: #ddd5e8; font-size: 0.94rem; }
 .guide-shortcuts {
   display: flex;
@@ -904,6 +926,21 @@ body.dialog-open {
   100% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  [data-scroll-item], .manual-shot {
+    --travel: 54px;
+    --shrink: 0.035;
+    transform: translateY(calc(var(--entry, 0) * var(--travel)))
+      scale(calc(1 - max(0, var(--entry, 0)) * var(--shrink)));
+    transform-origin: center top;
+  }
+  .tour-panel[data-scroll-item] { --travel: 88px; --shrink: 0.065; }
+  .manual-shot { --travel: 38px; --shrink: 0.025; }
+  .feature:nth-child(2), .role-shortcuts a:nth-child(2) { --travel: 76px; }
+  .feature:nth-child(3), .role-shortcuts a:nth-child(3) { --travel: 98px; }
+  .hero-motion-layer {
+    transform: translateY(calc(var(--hero-progress, 0) * 64px))
+      scale(calc(1 + var(--hero-progress, 0) * 0.09));
+  }
   .section-head.reveal .kicker-line,
   .callout-inner.reveal .kicker-line {
     transform-origin: left;
@@ -1183,7 +1220,10 @@ body.dialog-open {
     flex-direction: column;
     gap: 5px;
   }
-  .role-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .role-shortcuts { grid-template-columns: 1fr; gap: 10px; }
+  .role-shortcuts a { grid-template-columns: 24px 1fr; gap: 2px 12px; padding: 15px 18px; }
+  .role-shortcuts .i { grid-row: span 2; margin-top: 3px; }
+  .role-shortcuts span { grid-column: 2; }
   .footer-inner {
     gap: 15px;
   }
@@ -1192,10 +1232,6 @@ body.dialog-open {
   }
 }
 @media (max-width: 480px) {
-  .role-shortcuts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .role-shortcuts a { grid-template-columns: 24px 1fr; gap: 2px 12px; padding: 13px 16px; }
-  .role-shortcuts .i { grid-row: span 2; margin-top: 3px; }
-  .role-shortcuts span { grid-column: 2; }
   :root { --header: 89px; }
   .header-inner {
     display: grid;

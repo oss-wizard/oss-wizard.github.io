@@ -126,6 +126,7 @@
   min-width: 0;
 }
 .guide-article {
+  position: relative;
   padding: 40px 0;
   border-bottom: 1px solid var(--rule);
   scroll-margin-top: 5px;
@@ -219,14 +220,13 @@
 }
 .role-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-block: 18px;
 }
 .role-cards section {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(130px, 26%) minmax(0, 1fr);
+  gap: 18px;
   padding: clamp(16px, 2vw, 23px);
   border: 1px solid #ded7e9;
   border-radius: 10px;
@@ -234,15 +234,14 @@
 }
 .role-cards section:target { border-color: #9275b8; }
 .role-cards h3 { margin: 0; }
-.role-cards h3 span { font-size: 0.89em; font-weight: 550; }
-.role-cards p { margin: 6px 0; }
+.role-cards section > div > p { margin: 0 0 8px; }
 .role-cards .role-scope {
   margin: 6px 0 8px;
   color: #674b8a;
   font-size: 0.88rem;
   font-weight: 660;
 }
-.role-cards a { margin-top: auto; padding-top: 10px; font-size: 0.93rem; }
+.role-cards a { display: inline-block; padding-block: 4px; font-size: 0.93rem; }
 .walkthrough li { padding-left: 4px; margin-block: 12px; }
 .glossary-list code { font: 0.9em var(--mono); overflow-wrap: anywhere; }
 .term-sources { font-size: 0.87rem; }
@@ -289,6 +288,7 @@
   margin-top: 5px;
 }
 .shot-pair {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
@@ -392,7 +392,7 @@
   }
   .guide-article,
   .guide-article [id] { scroll-margin-top: 56px; }
-  .role-cards { grid-template-columns: 1fr; }
+  .role-cards section { grid-template-columns: 1fr; gap: 4px; }
   .role-list div {
     padding: 10px 0;
     gap: 10px;

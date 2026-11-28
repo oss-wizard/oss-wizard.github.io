@@ -237,6 +237,50 @@ function initTour() {
 }
 initTour();
 
+function initPageScroll() {
+  const header = document.querySelector(".site-header");
+  const page = document.documentElement;
+  const hero = document.querySelector(".hero");
+  const items = [...document.querySelectorAll("[data-scroll-item], .manual-shot")];
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+
+  function draw() {
+    const height = page.clientHeight;
+    const range = Math.max(1, page.scrollHeight - height);
+    const scroll = Math.min(range, Math.max(0, window.scrollY));
+    const headerHeight = header.offsetHeight;
+    const heroHeight = hero?.offsetHeight;
+    // Read layout positions before writing transforms. A card's painted position
+    // includes the previous frame's motion and would feed back into the next frame.
+    const tops = motion.matches
+      ? items.map(item => {
+          const parent = item.offsetParent;
+          return parent ? parent.getBoundingClientRect().top + item.offsetTop : null;
+        })
+      : [];
+
+    header.style.setProperty("--read-progress", (scroll / range).toFixed(4));
+    if (!motion.matches) return;
+    if (heroHeight) hero.style.setProperty("--hero-progress", Math.min(1, scroll / heroHeight).toFixed(4));
+    tops.forEach((top, i) => {
+      if (top === null) return; // The guide search can hide whole chapters.
+      // The last row must settle even when the footer prevents further scrolling.
+      const entry = Math.min(Math.max(0, top - height * 0.34), range - scroll);
+      const exit = Math.max(0, headerHeight - top);
+      const phase = Math.min(1, entry / (height * 0.60)) - Math.min(0.28, exit / (height * 0.60));
+      items[i].style.setProperty("--entry", phase.toFixed(4));
+    });
+  }
+  // A webview can deliver scroll events while animation frames are suspended.
+  window.addEventListener("scroll", draw, { passive: true });
+  window.addEventListener("resize", draw);
+  window.addEventListener("pageshow", draw);
+  motion.addEventListener("change", draw);
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(document.querySelector("main"));
+  draw();
+}
+initPageScroll();
+
 const motionTargets = document.querySelectorAll([
   ".hero-art", ".section-head", ".screen-stage", ".feature-visual", ".callout-inner",
   ".role-shortcuts a", ".guide-article h2", ".manual-shot",
