@@ -124,7 +124,10 @@ function initTour() {
       guide: "notifications",
     },
   ];
-  const tabs = [...document.querySelectorAll("[data-view]")];
+  const tabList = document.querySelector(".tour-tabs");
+  const tabs = [...tabList.querySelectorAll("[data-view]")];
+  const slideDuration = 4500;
+  tabList.style.setProperty("--slide-duration", slideDuration + "ms");
   const search = new URLSearchParams(location.search);
   let selected = Math.max(
     0,
@@ -166,6 +169,7 @@ function initTour() {
   function pause() {
     clearInterval(timer);
     timer = null;
+    tabList.classList.remove("is-playing");
     play.setAttribute("aria-pressed", "false");
     play.setAttribute("aria-label", "제품 화면 자동 재생");
     play.title = "제품 화면 자동 재생";
@@ -192,6 +196,7 @@ function initTour() {
   });
   function startPlayback() {
     if (timer !== null) return;
+    tabList.classList.add("is-playing");
     play.setAttribute("aria-pressed", "true");
     play.setAttribute("aria-label", "자동 재생 일시정지");
     play.title = "자동 재생 일시정지";
@@ -199,7 +204,7 @@ function initTour() {
     timer = setInterval(() => {
       selected = (selected + 1) % views.length;
       render(true);
-    }, 4500);
+    }, slideDuration);
   }
   play.addEventListener("click", () => {
     if (timer === null) startPlayback();
@@ -210,8 +215,10 @@ function initTour() {
     if (document.hidden) pause();
   });
   if ("IntersectionObserver" in window) {
+    let panelWasVisible = false;
     new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) pause();
+      if (panelWasVisible && !entry.isIntersecting) pause();
+      panelWasVisible = entry.isIntersecting;
     }).observe(panel);
   }
   themeButton.addEventListener("click", () => {
@@ -230,8 +237,8 @@ function initTour() {
 }
 initTour();
 
-const features = document.querySelectorAll(".feature-visual");
-if (features.length && "IntersectionObserver" in window) {
+const motionTargets = document.querySelectorAll(".hero-art, .feature-visual");
+if (motionTargets.length && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -242,7 +249,14 @@ if (features.length && "IntersectionObserver" in window) {
     },
     { threshold: 0.35 },
   );
-  features.forEach((feature) => observer.observe(feature));
+  for (const target of motionTargets) {
+    const image = target.querySelector("img");
+    if (image && !image.complete) {
+      image.addEventListener("load", () => observer.observe(target), { once: true });
+    } else {
+      observer.observe(target);
+    }
+  }
 }
 
 function initGuide() {

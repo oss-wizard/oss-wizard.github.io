@@ -28,8 +28,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="site.css" />
-    <script src="site.js" defer></script>
+    <link rel="stylesheet" href="site.css?v=b7fdb0927a" />
+    <script src="site.js?v=130e8229fa" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -43,10 +43,11 @@
           <a href="#features">핵심 기능</a><a href="#tour">제품 화면</a
           ><a href="guide/">사용 매뉴얼</a>
         </nav>
-        <a class="header-guide" href="#tour" id="start-tour"
-          ><svg class="i small"><use href="assets/icons.svg#play" /></svg
-          ><span>데모 재생</span></a
-        >
+        <a class="header-portal" href="https://oss-wizard.cloud/" target="_blank"
+           rel="noopener noreferrer" aria-label="OSS Wizard 서비스 접속 (새 탭)">
+          <svg class="i small" aria-hidden="true"><use href="assets/icons.svg#grid" /></svg>
+          서비스 접속
+        </a>
       </div>
     </header>
     <main id="main">
@@ -67,26 +68,24 @@
               확인하세요.
             </p>
             <div class="actions">
-              <a class="button lime" href="#tour"
-                ><svg class="i small"><use href="assets/icons.svg#play" /></svg
-                >제품 둘러보기</a
-              ><a class="button ghost" href="guide/"
-                ><svg class="i"><use href="assets/icons.svg#book" /></svg>사용
-                매뉴얼</a
-              >
+              <a class="button lime" href="https://oss-wizard.cloud/" target="_blank"
+                 rel="noopener noreferrer" aria-label="OSS Wizard 서비스 접속 (새 탭)">
+                <svg class="i" aria-hidden="true"><use href="assets/icons.svg#grid" /></svg>
+                서비스 접속
+              </a>
+              <a class="button ghost" href="#tour" id="start-tour">
+                <svg class="i small" aria-hidden="true"><use href="assets/icons.svg#play" /></svg>
+                제품 데모 재생
+              </a>
             </div>
           </div>
           <figure
             class="hero-art"
             aria-label="SBOM의 패키지와 취약점, 영향 저장소가 연결되는 구조"
           >
-            <img
-              src="assets/dependency-stack.webp"
-              alt=""
-              width="1344"
-              height="896"
-              fetchpriority="high"
-            />
+            <div class="stack-diagram" aria-hidden="true">
+              <img src="assets/dependency-stack.webp" alt="" width="1344" height="896" fetchpriority="high" />
+            </div>
             <figcaption class="art-key"><span></span> 의존 관계</figcaption>
           </figure>
         </div>
