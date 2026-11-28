@@ -237,17 +237,19 @@ function initTour() {
 }
 initTour();
 
-const motionTargets = document.querySelectorAll(".hero-art, .feature-visual");
+const motionTargets = document.querySelectorAll([
+  ".hero-art", ".section-head", ".screen-stage", ".feature-visual", ".callout-inner",
+  ".role-shortcuts a", ".guide-article h2", ".manual-shot",
+].join(", "));
 if (motionTargets.length && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("reveal");
-        observer.unobserve(entry.target);
+        if (!entry.isIntersecting) entry.target.classList.remove("reveal");
+        else if (entry.intersectionRatio >= 0.18) entry.target.classList.add("reveal");
       }
     },
-    { threshold: 0.35 },
+    { threshold: [0, 0.18] },
   );
   for (const target of motionTargets) {
     const image = target.querySelector("img");
@@ -263,9 +265,11 @@ function initGuide() {
   const input = byId("guide-search");
   if (!input) return;
   const sections = [...document.querySelectorAll(".guide-article")];
-  const links = [...document.querySelectorAll(".toc a")];
+  const links = new Map([...document.querySelectorAll(".toc a")].map(link => [link.hash.slice(1), link]));
   const select = byId("mobile-toc"),
     result = byId("search-status");
+  const header = document.querySelector(".site-header");
+  const mobileToc = select.closest(".mobile-toc");
   const clean = (s) => s.normalize("NFKC").toLocaleLowerCase("ko").trim();
   const texts = sections.map((s) =>
     clean(s.textContent + " " + (s.dataset.keywords || "")),
@@ -276,15 +280,16 @@ function initGuide() {
     sections.forEach((s, i) => {
       const show = terms.every((word) => texts[i].includes(word));
       s.hidden = !show;
-      links[i].hidden = !show;
+      links.get(s.id).hidden = !show;
       if (show) matches++;
     });
     result.textContent = terms.length ? "검색 결과 " + matches + "개 항목" : "";
     byId("empty-search").hidden = matches > 0;
+    markVisible();
   }
   function activate(id) {
-    for (const link of links) {
-      if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
+    for (const [key, link] of links) {
+      if (key === id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
     select.value = id;
@@ -296,27 +301,38 @@ function initGuide() {
     input.focus();
   });
   select.addEventListener("change", () => {
+    const id = select.value;
     input.value = "";
     filter();
-    location.hash = select.value;
+    if (location.hash === "#" + id) byId(id).scrollIntoView();
+    else location.hash = id;
   });
-  window.addEventListener("hashchange", () => {
-    const target = byId(location.hash.slice(1));
-    if (target?.matches(".guide-article") && target.hidden) {
+  function showAnchor(hash) {
+    const target = byId(hash.slice(1));
+    const chapter = target?.closest(".guide-article");
+    if (!chapter) return;
+    if (chapter.hidden) {
       input.value = "";
       filter();
       target.scrollIntoView();
     }
-    if (target?.matches(".guide-article")) activate(target.id);
+    activate(chapter.id);
+  }
+  document.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link) showAnchor(link.hash);
   });
+  window.addEventListener("hashchange", () => showAnchor(location.hash));
   let scheduled = false;
   function markVisible() {
     scheduled = false;
+    const top = header.offsetHeight + mobileToc.offsetHeight + 30;
     const visible = sections.filter((s) => !s.hidden);
     const current =
-      visible.filter((s) => s.getBoundingClientRect().top <= 160).pop() ||
+      visible.filter((s) => s.getBoundingClientRect().top <= top).pop() ||
       visible[0];
-    if (current) activate(current.id);
+    activate(current?.id || "");
   }
   window.addEventListener(
     "scroll",

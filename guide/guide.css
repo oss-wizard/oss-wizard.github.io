@@ -19,6 +19,22 @@
   color: #5e586d;
   font-size: 1.09rem;
 }
+.guide-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 14px;
+}
+.guide-jumps a {
+  border: 1px solid #d4c6e3;
+  background: #fff;
+  color: #56397b;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+.guide-jumps a:hover { background: #eee7f7; }
 .guide-search {
   width: min(30%, 338px);
   min-width: 220px;
@@ -128,6 +144,21 @@
   font-weight: 720;
   margin: 24px 0 8px;
 }
+.guide-article h2::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 32px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: #a286c6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-article h2.reveal::after {
+    transform-origin: left;
+    animation: draw-across 0.5s ease-out;
+  }
+}
 .guide-article p,
 .guide-article li,
 .guide-article dd {
@@ -158,6 +189,8 @@
   font-weight: 650;
 }
 .guide-article p a,
+.guide-article li a,
+.role-cards a,
 .back-tour {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -184,6 +217,35 @@
 .role-list dd {
   margin: 0;
 }
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 18px;
+}
+.role-cards section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(16px, 2vw, 23px);
+  border: 1px solid #ded7e9;
+  border-radius: 10px;
+  background: #fbf9fe;
+}
+.role-cards section:target { border-color: #9275b8; }
+.role-cards h3 { margin: 0; }
+.role-cards h3 span { font-size: 0.89em; font-weight: 550; }
+.role-cards p { margin: 6px 0; }
+.role-cards .role-scope {
+  margin: 6px 0 8px;
+  color: #674b8a;
+  font-size: 0.88rem;
+  font-weight: 660;
+}
+.role-cards a { margin-top: auto; padding-top: 10px; font-size: 0.93rem; }
+.walkthrough li { padding-left: 4px; margin-block: 12px; }
+.glossary-list code { font: 0.9em var(--mono); overflow-wrap: anywhere; }
+.term-sources { font-size: 0.87rem; }
 .guide-note {
   padding: 13px 16px;
   border-left: 3px solid #9277b9;
@@ -294,7 +356,9 @@
     padding-top: 12px;
   }
   .guide-sidebar {
-    position: static;
+    top: var(--header);
+    z-index: 5;
+    background: var(--paper);
     max-height: none;
     overflow: visible;
     margin-bottom: 20px;
@@ -326,6 +390,9 @@
   .guide-article {
     padding-block: 28px;
   }
+  .guide-article,
+  .guide-article [id] { scroll-margin-top: 56px; }
+  .role-cards { grid-template-columns: 1fr; }
   .role-list div {
     padding: 10px 0;
     gap: 10px;
@@ -340,4 +407,13 @@
     padding: 13px;
     font-size: 0.82rem;
   }
+}
+@media (max-width: 480px) {
+  .task-routes div,
+  .glossary-list div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (scripting: none) {
+  .guide-search, .mobile-toc { display: none; }
+  .guide-sidebar { position: static; }
+  .toc { display: block; }
 }

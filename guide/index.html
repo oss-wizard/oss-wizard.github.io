@@ -7,7 +7,7 @@
     <title>사용 매뉴얼 | OSS Wizard</title>
     <meta
       name="description"
-      content="계정과 권한, 저장소 등록, SBOM 생성과 업로드, 취약점 조치, 결재, AI 챗봇과 알림 사용법을 실제 포털 화면으로 확인하세요."
+      content="내 역할에서 보이는 저장소, SBOM 업로드, 취약점 조치, 결재 상신과 승인·반려 방법을 실제 포털 화면과 용어 사전으로 확인하세요."
     />
     <link rel="icon" href="../assets/logo.svg" />
     <link
@@ -17,9 +17,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="../site.css?v=b7fdb0927a" />
-    <link rel="stylesheet" href="guide.css" />
-    <script src="../site.js?v=130e8229fa" defer></script>
+    <link rel="stylesheet" href="../site.css?v=0402a67c19" />
+    <link rel="stylesheet" href="guide.css?v=889a5db719" />
+    <script src="../site.js?v=f9f54c7fb1" defer></script>
   </head>
   <body class="guide-page">
     <a class="skip" href="#guide-main">본문으로 건너뛰기</a>
@@ -49,9 +49,12 @@
             </div>
             <h1>사용 매뉴얼</h1>
             <p>
-              처음 등록하는 저장소부터 취약점 조치까지, 필요한 업무를
-              찾아보세요.
+              내 계정에서 어디까지 볼 수 있는지 확인하고, 지금 할 일로 바로 이동하세요.
             </p>
+            <nav class="guide-jumps" aria-label="매뉴얼 바로가기">
+              <a href="#start">내 역할 확인</a><a href="#approvals">결재 상신</a>
+              <a href="#review">승인·반려</a><a href="#glossary">용어 사전</a>
+            </nav>
           </div>
           <div class="guide-search">
             <label for="guide-search">매뉴얼 검색</label>
@@ -72,28 +75,31 @@
         <aside class="guide-sidebar">
           <nav aria-label="매뉴얼 목차" class="toc">
             <h2>목차</h2>
-            <a href="#start">계정과 조회 범위</a
+            <a href="#start">역할별 업무와 권한</a
             ><a href="#dashboard">대시보드</a
             ><a href="#repositories">저장소 등록</a
             ><a href="#upload">SBOM 생성·업로드</a>
             <a href="#vulnerabilities">취약점과 위험 지표</a
             ><a href="#response">취약점 조치</a
-            ><a href="#approvals">결재와 AI 검토</a><a href="#chat">AI 챗봇</a>
+            ><a href="#approvals">결재 상신하기</a><a href="#review">승인·반려와 결과 확인</a>
+            <a href="#chat">AI 챗봇</a>
             <a href="#notifications">알림과 수신 설정</a
-            ><a href="#troubleshooting">자주 막히는 상황</a>
+            ><a href="#glossary">기술·업무 용어 사전</a><a href="#troubleshooting">자주 막히는 상황</a>
           </nav>
           <div class="mobile-toc">
             <label for="mobile-toc">목차</label
             ><select id="mobile-toc">
-              <option value="start">계정과 조회 범위</option>
+              <option value="start">역할별 업무와 권한</option>
               <option value="dashboard">대시보드</option>
               <option value="repositories">저장소 등록</option>
               <option value="upload">SBOM 생성·업로드</option>
               <option value="vulnerabilities">취약점과 위험 지표</option>
               <option value="response">취약점 조치</option>
-              <option value="approvals">결재와 AI 검토</option>
+              <option value="approvals">결재 상신하기</option>
+              <option value="review">승인·반려와 결과 확인</option>
               <option value="chat">AI 챗봇</option>
               <option value="notifications">알림과 수신 설정</option>
+              <option value="glossary">기술·업무 용어 사전</option>
               <option value="troubleshooting">자주 막히는 상황</option>
             </select>
           </div>
@@ -111,37 +117,40 @@
             class="guide-article"
             data-keywords="로그인 접근 권한 가입 사용자 개발자 보안 담당자 프로젝트 관리자"
           >
-            <h2>계정과 조회 범위</h2>
+            <h2>역할별 업무와 권한</h2>
             <p class="lead">
               조직에서 발급받은 계정으로
               <a href="https://oss-wizard.cloud/" target="_blank" rel="noopener noreferrer"
-                 aria-label="OSS Wizard 포털 열기 (새 탭)">OSS Wizard 포털</a>에 로그인합니다. 같은 공지를
-              열더라도 계정에 따라 보이는 내부 저장소가 달라집니다.
+                 aria-label="OSS Wizard 포털 열기 (새 탭)">OSS Wizard 포털</a>에 로그인한 뒤, 오른쪽 위 내 이름 아래의 역할을 확인하세요.
+              대시보드와 AI 검색에도 같은 저장소 조회 범위가 적용됩니다.
             </p>
-            <dl class="role-list">
-              <div>
-                <dt>개발자 · 프로젝트 관리자</dt>
-                <dd>
-                  담당자로 연결된 저장소에서 SBOM과 매칭된 취약점을 확인합니다.
-                </dd>
-              </div>
-              <div>
-                <dt>보안 담당자</dt>
-                <dd>소속 관계사의 저장소와 대응 현황을 확인합니다.</dd>
-              </div>
-              <div>
-                <dt>시스템 관리자</dt>
-                <dd>
-                  전체 범위에서 관계사, 사용자, 권한과 운영 설정을 관리합니다.
-                </dd>
-              </div>
-            </dl>
-            <p class="guide-note">
-              처음 사용한다면 <a href="#repositories">저장소 등록</a>,
-              <a href="#upload">SBOM 업로드</a>,
-              <a href="#response">취약점 조치</a> 순으로 살펴보세요. 이 매뉴얼의
-              화면에는 예시 데이터를 사용했습니다.
-            </p>
+            <div class="role-cards">
+              <section id="role-developer">
+                <h3>개발자</h3><p class="role-scope">내가 담당하는 저장소</p>
+                <p><strong>저장소 관리</strong>에서 담당 프로젝트를 찾아 SBOM을 올립니다. 검출된 패키지와 설치 버전을 확인하고, 패치 후 조치완료를 상신합니다. 당장 조치하기 어렵다면 예외 사유와 보완책을 제출합니다.</p>
+                <p><strong>결재함</strong>을 열면 내가 올린 신청과 처리 상태가 보입니다.</p>
+                <a href="#upload">첫 SBOM 올리기</a>
+              </section>
+              <section id="role-project">
+                <h3>프로젝트 관리자</h3><p class="role-scope">내가 담당하는 저장소</p>
+                <p><strong>저장소 관리</strong>에서 담당자 배정을 확인·수정합니다. <strong>대응 상태</strong>에서 패치가 필요한 항목을 추적하고, 결재자로 지정되면 조치 내용과 배포 근거를 검토합니다.</p>
+                <p>내가 상신한 건은 <strong>내 신청</strong>, 내 결정이 필요한 건은 <strong>받은 결재</strong>에서 찾습니다.</p>
+                <a href="#review">받은 요청 처리하기</a>
+              </section>
+              <section id="role-organization">
+                <h3>관계사 관리자 <span>(보안 담당자)</span></h3><p class="role-scope">내 소속 관계사의 모든 저장소</p>
+                <p><strong>대시보드</strong>에서 여러 프로젝트의 위험을 비교하고, <strong>대응 상태</strong>에서 조치 진행을 확인합니다. 결재자로 지정된 예외 신청은 적용 범위와 보완 조치를 검토합니다.</p>
+                <p><strong>알림 설정</strong>에서 우리 관계사의 이벤트와 수신자를 관리합니다.</p>
+                <a href="#notifications">관계사 알림 설정하기</a>
+              </section>
+              <section id="role-admin">
+                <h3>시스템 관리자</h3><p class="role-scope">모든 관계사의 저장소</p>
+                <p><strong>시스템 관리</strong>에서 관계사와 사용자 계정, 역할, 공통 코드를 관리합니다. 새 사용자를 등록할 때는 소속과 역할을 지정하고 담당 저장소 배정까지 확인하세요.</p>
+                <p>전체 알림 규칙·이메일 발송 설정과 <strong>결재함 → 전체 이력</strong>을 확인할 수 있습니다.</p>
+                <a href="#review">결재 이력 확인하기</a>
+              </section>
+            </div>
+            <p class="guide-note"><strong>처음 등록하는 프로젝트라면</strong> <a href="#repositories">저장소 등록</a> → <a href="#upload">SBOM 업로드</a> → <a href="#response">검출 결과 확인과 조치</a> 순서로 진행하세요. 아래 포털 화면은 예시 데이터로 촬영했습니다.</p>
           </section>
           <section id="dashboard" class="guide-article">
             <h2>대시보드</h2>
@@ -188,13 +197,10 @@
                 등록 여부를 확인합니다.
               </li>
               <li>
-                등록 권한이 있으면 새 저장소에 프로젝트명과 관계사, 담당자 등
-                필수 정보를 입력합니다.
+                <strong>+ 저장소 등록</strong>을 눌러 저장소명과 소속 관계사를 확인합니다. 담당자에서 <strong>프로젝트 관리자를 한 명 이상</strong> 지정하고, 이 저장소에 접근할 개발자를 추가하세요.
               </li>
               <li>
-                결재 대상으로 접수된 경우 <strong>결재함</strong>에서 처리
-                상태를 확인합니다. 사용할 저장소의 <strong>SBOM</strong>으로
-                이동합니다.
+                결재가 적용되면 결재자를 선택해 상신합니다. <strong>등록 승인 대기</strong>인 동안은 <strong>결재함 → 내 신청</strong>에서 진행을 확인하세요. 승인되면 저장소 목록의 <strong>SBOM</strong>을 엽니다.
               </li>
             </ol>
             <figure class="manual-shot">
@@ -235,7 +241,7 @@ syft scan my-app:1.0 -o cyclonedx-json=sbom.cdx.json
 syft scan dir:./app --select-catalogers +javascript-package-cataloger \
   -o spdx-json=sbom.spdx.json</code></pre>
             <p>
-              생성 후 대표 패키지 하나의 이름·버전·PURL이 파일에 있는지
+              생성 후 대표 패키지 하나의 이름·버전·<a href="#term-purl">PURL</a>이 파일에 있는지
               확인합니다. RPM이나 Debian 패키지는 배포판 릴리스, 소스 패키지,
               epoch 등 생성 도구가 제공한 메타데이터를 유지하세요.
               <a href="https://oss.anchore.com/docs/guides/sbom/catalogers/"
@@ -251,8 +257,7 @@ syft scan dir:./app --select-catalogers +javascript-package-cataloger \
                 <strong>10 MiB</strong>입니다.
               </li>
               <li>
-                <strong>수집 이력</strong>에서 접수 상태를 확인합니다. 결재가
-                활성화되어 있으면 상신·승인을 거친 뒤 매칭이 시작됩니다.
+                결재가 켜져 있으면 업로드 직후 창에서 결재자를 지정해 상신합니다. 창을 먼저 닫았다면 <strong>수집 이력 → 해당 파일 → 결재 상신</strong>에서 이어가세요. 최종 승인 후 매칭이 시작되므로 수집 이력에서 완료 여부를 확인합니다.
               </li>
               <li>
                 <strong>의존성 목록</strong>에서 패키지명·설치
@@ -355,8 +360,7 @@ syft scan dir:./app --select-catalogers +javascript-package-cataloger \
           >
             <h2>취약점 조치</h2>
             <p class="lead">
-              <strong>대응 상태 관리</strong>에서 설치 패키지와 저장소 단위로
-              조치 상태를 추적합니다.
+              왼쪽 메뉴의 <strong>대응 상태</strong>를 열면 저장소와 설치 패키지별 조치 현황이 보입니다. 한 저장소만 보려면 그 저장소의 <strong>SBOM → 취약점 조치</strong> 탭을 여세요.
             </p>
             <ol>
               <li>
@@ -364,12 +368,10 @@ syft scan dir:./app --select-catalogers +javascript-package-cataloger \
               </li>
               <li>
                 행에서 설치 버전·심각도·현재 상태를 확인한 후
-                <strong>상태 변경</strong>을 선택합니다. 결재가 필요한 항목은
-                선택해 상신합니다.
+                <strong>상태 변경</strong>을 선택합니다. 패치를 마쳤으면 <strong>조치완료</strong>, 조치를 유예해야 하면 <strong>예외 신청</strong>을 선택해 사유와 근거를 입력합니다.
               </li>
               <li>
-                <strong>이력</strong>에서 변경 시점과 상태를 확인합니다. 같은
-                CVE도 설치 패키지와 저장소에 따라 여러 매칭이 있을 수 있습니다.
+                결재가 적용된 유형은 <a href="#approvals">결재를 상신</a>하고, 결정 후 행의 <strong>이력</strong>에서 최종 상태를 확인합니다. 같은 CVE도 설치 패키지와 저장소에 따라 여러 행에 나올 수 있습니다.
               </li>
             </ol>
             <figure class="manual-shot">
@@ -389,28 +391,43 @@ syft scan dir:./app --select-catalogers +javascript-package-cataloger \
           <section
             id="approvals"
             class="guide-article"
-            data-keywords="예외 신청 만료일 재요청 승인 반려 AI 검토 재검토 결재함"
+            data-keywords="상신 신청 결재선 결재자 지정 회수 재상신 예외 신청 만료일 조치완료 SBOM"
           >
-            <h2>결재와 AI 검토</h2>
+            <h2>결재 상신하기</h2>
             <p class="lead">
-              신청자는 <strong>내 신청</strong>에서 진행 상황을 확인하고, 지정된
-              결재자는 받은 요청을 열어 근거를 검토합니다.
+              상신은 내가 하려는 변경과 그 근거를 결재자에게 보내는 일입니다. 먼저 변경할 대상이 있는 화면을 여세요.
             </p>
-            <ol>
-              <li>
-                신청 유형과 대상 저장소·SBOM·취약점 매칭을 확인합니다. 예외
-                신청에는 만료일과 사유, 보완 조치를 적습니다.
-              </li>
-              <li>
-                AI 검토가 켜져 있으면 의견에서 근거와 추가 확인 사항을 읽습니다.
-                입력이나 정책이 바뀌어 재검토가 필요하면 대기 중인 요청에서
-                권한에 따라 검토를 다시 요청합니다.
-              </li>
-              <li>
-                지정된 결재자가 실제 배포 상태와 신청 근거를 확인한 뒤 승인 또는
-                반려합니다.
-              </li>
+            <h3>무엇을 신청하나요?</h3>
+            <dl class="role-list task-routes">
+              <div><dt>저장소 등록·삭제</dt><dd><strong>저장소 관리 → + 저장소 등록</strong> 또는 해당 행의 <strong>삭제</strong>. 포털의 삭제 요청 버튼은 시스템 관리자와 프로젝트 관리자에게 표시됩니다.</dd></div>
+              <div><dt>SBOM 업로드</dt><dd><strong>저장소의 SBOM → 수동 업로드</strong>. 파일을 이미 올렸다면 <strong>수집 이력 → 결재 상신</strong>에서 해당 파일을 선택합니다.</dd></div>
+              <div><dt>취약점 수동 등록</dt><dd><strong>취약점 목록 → + 취약점 수동 등록</strong>. 프로젝트·관계사·시스템 관리자가 사용할 수 있습니다. 결재가 켜져 있으면 승인 후 반영되고, 꺼져 있으면 등록 즉시 반영됩니다.</dd></div>
+              <div><dt>조치완료·예외 처리</dt><dd><strong>대응 상태 → 해당 행의 상태 변경</strong>. 같은 근거로 여러 건을 처리할 때는 현재 페이지에서 대상 행을 선택해 함께 상신할 수 있습니다.</dd></div>
+            </dl>
+            <h3>신청 내용을 작성하고 보내기</h3>
+            <ol class="walkthrough">
+              <li><strong>대상과 근거를 확인합니다.</strong> 예를 들어 조치완료 신청에는 “결제 API의 설치 버전을 1.4.0에서 1.4.2로 갱신했고 배포 기록 REL-42에서 확인했습니다”처럼 변경 전후 버전과 확인 위치를 적습니다.</li>
+              <li><strong>예외를 신청할 때는 유예 계획을 적습니다.</strong> 예외 유형, 즉시 패치하기 어려운 이유, 유예 중 적용할 보완 조치와 재검토 시점을 적고 예정된 만료일을 확인합니다. 최신 <a href="#term-kev">KEV</a> 등재 항목은 예외 신청이 제한됩니다. CVE 연결이나 최신 KEV 확인이 보류된 경우 자료 확인이 먼저 필요합니다.</li>
+              <li><strong>결재선을 지정합니다.</strong> 결재가 적용된 유형은 결재자 선택란에서 이름·사번·관계사로 검색합니다. 추천된 명단을 확인하고 본인을 제외한 결재자를 한 명 이상 지정하세요. 여러 명을 지정하면 모두의 승인이 필요합니다.</li>
+              <li><strong>상신 후 결재함을 확인합니다.</strong> 신청 화면에서 상신을 마치고 <strong>결재함 → 내 신청</strong>에서 대상과 처리 상태, 결재자별 결정을 확인합니다. 개발자는 결재함을 열면 이 목록이 바로 보입니다.</li>
             </ol>
+            <p class="guide-note"><strong>내용을 고쳐야 하나요?</strong> 처리 중이라면 신청자가 <strong>내 신청 → 해당 건 → 회수 → 회수하기</strong>로 철회할 수 있습니다. 반려되었거나 회수한 건은 사유를 확인하고 원래 업무 화면에서 보완해 다시 상신하세요. SBOM 파일은 <strong>수집 이력</strong>에서 다시 상신할 수 있습니다.</p>
+          </section>
+          <section id="review" class="guide-article" data-keywords="받은 결재 승인 반려 전체 이력 검토 요청 재검토 요청 AI 의견 강제 종결 미결재 결재함">
+            <h2>승인·반려와 결과 확인</h2>
+            <p class="lead">프로젝트 관리자·관계사 관리자·시스템 관리자 중 결재자로 지정된 사람은 <strong>결재함 → 받은 결재</strong>를 여세요. 일반 결재는 결재선에 지정된 사람이 자신의 대기 건에서 처리합니다.</p>
+            <ol class="walkthrough">
+              <li><strong>요청을 엽니다.</strong> 신청 유형·신청자·대상과 결재선을 확인하세요. 조치완료 건은 실제 배포 버전과 변경 근거를, 예외 건은 적용 범위·보완 조치·만료 계획을 확인합니다.</li>
+              <li><strong>필요한 근거를 대조합니다.</strong> 예외 또는 조치완료 건에 AI 검토가 켜져 있으면 상세의 검토 의견을 참고하세요. 대기 중인 건에서는 신청자·지정 결재자·시스템 관리자가 <strong>검토 요청</strong> 또는 <strong>재검토 요청</strong>을 할 수 있습니다. 근거나 정책이 바뀌었다는 표시가 있으면 새 의견을 확인합니다.</li>
+              <li><strong>결재하기 → 승인 또는 반려 → 결정 저장</strong>을 선택합니다. 승인 의견은 선택이고, 반려하려면 신청자가 보완할 수 있도록 사유를 입력해야 합니다.</li>
+            </ol>
+            <h3>언제 업무에 반영되나요?</h3>
+            <dl class="role-list">
+              <div><dt>결재자가 여러 명일 때</dt><dd>각자 순서 없이 결정합니다. 두 명 중 한 명만 승인했다면 요청은 대기 상태입니다. <strong>전원 승인</strong>하면 승인으로 확정되고, <strong>한 명이라도 반려</strong>하면 즉시 반려로 끝납니다.</dd></div>
+              <div><dt>최종 승인 후</dt><dd>저장소 등록은 승인 후 사용할 수 있고, SBOM은 승인 후 매칭 작업이 시작됩니다. 조치완료·예외 건은 <strong>대응 상태 → 이력</strong>에서 결과를 확인하세요. 해당 신청이 반려되거나 회수되면 조치 상태는 <strong>조치중</strong>으로 돌아갑니다.</dd></div>
+              <div><dt>기록을 다시 볼 때</dt><dd>신청자는 <strong>내 신청</strong>, 지정된 결재자는 <strong>받은 결재</strong>를 엽니다. <strong>전체 이력</strong>에서 프로젝트·관계사 관리자는 자기 관계사 사용자가 올린 신청을, 시스템 관리자는 모든 관계사의 신청을 조회할 수 있습니다.</dd></div>
+            </dl>
+            <p class="guide-note"><strong>시스템 관리자의 강제 종결</strong>은 대기 중인 요청을 별도로 마감하는 기능입니다. 상세에서 <strong>강제 종결</strong>을 선택하면 결정과 사유를 기록해야 합니다.</p>
             <figure class="manual-shot">
               <a
                 href="../assets/screens/approvals-light.webp"
@@ -516,12 +533,46 @@ syft scan dir:./app --select-catalogers +javascript-package-cataloger \
               </figure>
             </div>
           </section>
+          <section id="glossary" class="guide-article" data-keywords="기술 용어 사전 뜻 약어 인벤토리 패키지 매칭 취약점 점수 상신 반려 결재선">
+            <h2>기술·업무 용어 사전</h2>
+            <p class="lead">SBOM에서 패키지를 찾고, 위험을 판단하고, 조치를 올리는 순서로 화면에 자주 나오는 말을 정리했습니다.</p>
+            <nav class="guide-jumps" aria-label="용어 분류"><a href="#terms-inventory">패키지·SBOM</a><a href="#terms-risk">공지·위험 지표</a><a href="#terms-workflow">조치·결재</a></nav>
+            <h3 id="terms-inventory">패키지와 SBOM</h3>
+            <dl class="role-list glossary-list">
+              <div><dt>SBOM</dt><dd>소프트웨어를 구성하는 부품 목록입니다. 어떤 패키지가 어느 버전으로 들어 있는지 확인할 때 씁니다. 포털은 <strong>CycloneDX JSON</strong>과 <strong>SPDX JSON</strong> 파일을 받습니다.</dd></div>
+              <div><dt>패키지·생태계</dt><dd>패키지는 설치하는 프로그램이나 라이브러리이고, 생태계는 이를 배포하고 버전을 정하는 체계입니다. 예를 들어 Gradle로 빌드한 앱의 Maven 패키지와 Debian에 설치한 OS 패키지는 서로 다른 규칙으로 비교합니다.</dd></div>
+              <div id="term-purl"><dt>PURL</dt><dd>Package URL의 약자입니다. <code>pkg:npm/lodash@4.17.21</code>은 npm 생태계의 lodash 4.17.21을 가리킵니다. 같은 이름의 패키지를 구분할 때 확인하세요.</dd></div>
+              <div><dt>직접·간접 의존성</dt><dd>프로젝트가 직접 사용하는 패키지가 직접 의존성이고, 그 패키지를 통해 함께 들어오는 것이 간접 의존성입니다. 둘 다 배포물에 포함될 수 있습니다.</dd></div>
+              <div><dt>스냅샷</dt><dd>한 시점에 수집한 저장소의 SBOM 한 건입니다. 두 화면의 건수를 비교할 때는 저장소, 수집 이력, 승인·매칭 완료 여부를 함께 확인하세요.</dd></div>
+              <div><dt>매칭·수정 버전</dt><dd>매칭은 설치한 패키지와 버전이 공지의 영향 조건에 해당한다고 연결한 결과입니다. 수정 버전은 해당 공지가 제시하는 수정 경계입니다. 배포판·릴리스가 다르면 적용할 수정 버전도 달라질 수 있습니다.</dd></div>
+            </dl>
+            <p class="term-sources"><a href="https://cyclonedx.org/capabilities/sbom/">CycloneDX 안내</a> · <a href="https://spdx.dev/use/specifications/">SPDX 규격</a> · <a href="https://www.packageurl.org/">PURL 규격</a></p>
+            <h3 id="terms-risk">공지와 위험 지표</h3>
+            <dl class="role-list glossary-list">
+              <div><dt>CVE·GHSA</dt><dd>공개 취약점이나 보안 공지를 찾는 식별자입니다. 한 취약점에 CVE 번호와 GitHub 보안 공지 번호(GHSA)가 함께 연결될 수 있습니다. AI 검색에도 화면에 표시된 번호를 그대로 입력할 수 있습니다.</dd></div>
+              <div><dt>OSV</dt><dd>오픈소스 보안 공지와 해당 패키지·영향 버전 범위를 제공하는 데이터베이스입니다. 공지를 읽은 뒤 내부 영향 여부는 저장소의 설치 근거에서 확인합니다.</dd></div>
+              <div><dt>CVSS</dt><dd>취약점의 기술적 심각도를 0~10점으로 나타냅니다. 포털의 치명적·높음·중간·낮음 표시를 읽을 때 참고합니다.</dd></div>
+              <div id="term-kev"><dt>KEV</dt><dd>미국 CISA가 실제 악용을 확인한 취약점 목록입니다. <strong>미등재</strong>는 기준 시점 목록을 확인한 결과이고, <strong>미확인</strong>은 조회하거나 연결할 자료가 부족한 상태입니다.</dd></div>
+              <div id="term-epss"><dt>EPSS</dt><dd>FIRST가 추정한 향후 30일 내 해당 취약점의 실제 악용 확률입니다. 원점수 <strong>0.00997</strong>은 화면에서 <strong>0.997%</strong>입니다. 기준일과 함께 읽고, 자료가 없는 경우에는 확률을 0%로 간주하지 않습니다.</dd></div>
+            </dl>
+            <p class="term-sources"><a href="https://osv.dev/">OSV</a> · <a href="https://www.first.org/cvss/">FIRST CVSS</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> · <a href="https://www.first.org/epss/">FIRST EPSS</a></p>
+            <h3 id="terms-workflow">조치와 결재</h3>
+            <dl class="role-list glossary-list">
+              <div><dt>조치완료·예외</dt><dd>조치완료는 패치 등 대응을 마쳤다는 처리입니다. 예외는 사유와 보완책을 근거로 조치를 유예하는 절차입니다. 결재가 필요한 건은 최종 결정까지 확인하세요.</dd></div>
+              <div><dt>상신·결재선</dt><dd>상신은 변경 내용을 승인받기 위해 보내는 일입니다. 결재선은 그 건을 검토하도록 지정한 사람들입니다.</dd></div>
+              <div><dt>회수·반려</dt><dd>회수는 신청자가 처리 중인 자기 신청을 거둬들이는 일이고, 반려는 결재자가 사유를 남겨 요청을 돌려보내는 결정입니다.</dd></div>
+            </dl>
+          </section>
           <section
             id="troubleshooting"
             class="guide-article"
             data-keywords="매칭 0건 미수집 데이터 없음 미확인 자료 없음 매칭 누락 안 보임 권한 실패"
           >
             <h2>자주 막히는 상황</h2>
+            <details>
+              <summary>결재함에 요청은 보이는데 ‘결재하기’가 없습니다.</summary>
+              <p>먼저 <strong>받은 결재</strong>에서 요청을 열고, 결재선에 내 이름이 있는지와 내 결정이 대기 상태인지 확인하세요. 개발자의 결재함에는 본인이 올린 신청이 표시됩니다. 이미 결정했거나 종결된 요청은 이력에서 결과를 봅니다. <a href="#review">결재자 사용법</a></p>
+            </details>
             <details open>
               <summary>패키지가 있는데 취약점이 0건으로 보입니다.</summary>
               <p>

@@ -174,17 +174,16 @@ img {
   align-items: center;
   gap: 8px;
   padding: 0.44rem 0.9rem;
-  border: 1px solid #beb1df73;
+  border: 1px solid transparent;
   border-radius: 7px;
   font-size: 0.88rem;
   font-weight: 620;
-  color: #f2ebff;
-  background: #bda4ff12;
+  color: #21182e;
+  background: #d8c8ff;
   white-space: nowrap;
 }
 .header-portal:hover {
-  border-color: var(--lavender);
-  background: #bda4ff29;
+  background: #e8dfff;
 }
 .hero {
   color: white;
@@ -312,11 +311,9 @@ img {
 }
 @keyframes materialize {
   from {
-    opacity: 0;
     transform: translate(-50%, -45%) scale(0.96);
   }
   to {
-    opacity: 1;
     transform: translate(-50%, -49%) scale(1);
   }
 }
@@ -391,6 +388,27 @@ img {
   font-size: 1rem;
   line-height: 1.65;
 }
+.portal-entry {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #2e2047;
+  color: white;
+  line-height: 1.4;
+}
+.portal-entry:hover { background: #473162; }
+.portal-entry > .i,
+.external-arrow { color: var(--lime); }
+.portal-entry small {
+  display: block;
+  color: #ddcfee;
+  font: 0.8rem/1.5 var(--mono);
+  letter-spacing: 0;
+}
+.external-arrow { margin-left: 10px; font-size: 1.25rem; }
 .tour-tabs {
   display: flex;
   gap: 7px;
@@ -746,11 +764,11 @@ img {
 .guide-callout {
   background: #221a32;
   color: #fff;
+  padding-block: clamp(42px, 5vw, 76px);
 }
 .callout-inner {
-  min-height: 245px;
-  padding-block: 45px;
-  gap: 30px;
+  gap: 18px;
+  margin-bottom: 22px;
 }
 .callout-inner .eyebrow {
   color: #c7b2ff;
@@ -759,8 +777,39 @@ img {
   font-size: clamp(1.8rem, 2.8vw, 2.6rem);
   margin: 10px 0;
 }
-.callout-inner p {
-  color: #d4ccdf;
+.callout-inner .text-link {
+  color: #e5dcf6;
+}
+.role-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.role-shortcuts a {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid #5a4a6d;
+  border-radius: 10px;
+  background: #2d233e;
+}
+.role-shortcuts a:hover,
+.role-shortcuts a:focus-visible { background: #3d2d51; border-color: #c5a7f1; }
+.role-shortcuts .i { margin-bottom: 10px; color: var(--lavender); }
+.role-shortcuts strong { font-size: 1.12rem; }
+.role-shortcuts span { color: #ddd5e8; font-size: 0.94rem; }
+.guide-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: 20px;
+}
+.guide-shortcuts a {
+  padding-block: 3px;
+  color: #e6dcf5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .footer {
   background: #14101e;
@@ -855,6 +904,16 @@ body.dialog-open {
   100% { transform: scale(1); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .section-head.reveal .kicker-line,
+  .callout-inner.reveal .kicker-line {
+    transform-origin: left;
+    animation: draw-across 0.62s ease-out;
+  }
+  .screen-stage.reveal .shot-button,
+  .manual-shot.reveal img,
+  .role-shortcuts a.reveal .i {
+    animation: feature-in 0.55s ease-out;
+  }
   .hero-art.reveal .stack-diagram {
     animation: materialize 0.85s ease-out both;
   }
@@ -1047,6 +1106,7 @@ body.dialog-open {
   .section-head > p br {
     display: none;
   }
+  .portal-entry { margin-top: 16px; }
   .tour-panel {
     grid-template-columns: 1fr;
   }
@@ -1119,12 +1179,11 @@ body.dialog-open {
     font-size: 0.87rem;
   }
   .callout-inner {
-    min-height: 220px;
     align-items: flex-start;
     flex-direction: column;
-    justify-content: center;
-    gap: 20px;
+    gap: 5px;
   }
+  .role-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-inner {
     gap: 15px;
   }
@@ -1133,6 +1192,10 @@ body.dialog-open {
   }
 }
 @media (max-width: 480px) {
+  .role-shortcuts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .role-shortcuts a { grid-template-columns: 24px 1fr; gap: 2px 12px; padding: 13px 16px; }
+  .role-shortcuts .i { grid-row: span 2; margin-top: 3px; }
+  .role-shortcuts span { grid-column: 2; }
   :root { --header: 89px; }
   .header-inner {
     display: grid;

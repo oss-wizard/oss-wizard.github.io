@@ -28,8 +28,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="site.css?v=b7fdb0927a" />
-    <script src="site.js?v=130e8229fa" defer></script>
+    <link rel="stylesheet" href="site.css?v=0402a67c19" />
+    <script src="site.js?v=f9f54c7fb1" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -69,9 +69,9 @@
             </p>
             <div class="actions">
               <a class="button lime" href="https://oss-wizard.cloud/" target="_blank"
-                 rel="noopener noreferrer" aria-label="OSS Wizard 서비스 접속 (새 탭)">
+                 rel="noopener noreferrer" aria-label="OSS Wizard 실제 서비스 바로가기 (새 탭)">
                 <svg class="i" aria-hidden="true"><use href="assets/icons.svg#grid" /></svg>
-                서비스 접속
+                실제 서비스 바로가기
               </a>
               <a class="button ghost" href="#tour" id="start-tour">
                 <svg class="i small" aria-hidden="true"><use href="assets/icons.svg#play" /></svg>
@@ -273,6 +273,12 @@
               </div>
               <h2 id="features-title">보안 공지가 업무로 이어지는 과정</h2>
             </div>
+            <a class="portal-entry" href="https://oss-wizard.cloud/" target="_blank"
+               rel="noopener noreferrer" aria-label="OSS Wizard 실제 서비스 바로가기 · oss-wizard.cloud (새 탭)">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#grid" /></svg>
+              <span><strong>실제 서비스 바로가기</strong><small>oss-wizard.cloud</small></span>
+              <span class="external-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
           <div class="feature-grid">
             <article class="feature">
@@ -322,19 +328,38 @@
           </div>
         </div>
       </section>
-      <section class="guide-callout">
-        <div class="wrap callout-inner">
-          <div>
-            <div class="eyebrow">
-              <span class="kicker-line"></span> USER GUIDE
+      <section class="guide-callout" aria-labelledby="role-guide-title">
+        <div class="wrap">
+          <div class="callout-inner">
+            <div>
+              <div class="eyebrow"><span class="kicker-line"></span> USER GUIDE</div>
+              <h2 id="role-guide-title">내 역할로 시작하기</h2>
             </div>
-            <h2>처음 사용하는 분이라면</h2>
-            <p>저장소 등록부터 첫 SBOM 업로드까지, 화면을 보며 시작하세요.</p>
+            <a class="text-link" href="guide/"><svg class="i" aria-hidden="true"><use href="assets/icons.svg#book" /></svg>사용 매뉴얼 전체 보기</a>
           </div>
-          <a class="button lime" href="guide/"
-            ><svg class="i"><use href="assets/icons.svg#book" /></svg>사용
-            매뉴얼 열기</a
-          >
+          <nav class="role-shortcuts" aria-label="역할별 사용법">
+            <a href="guide/#role-developer">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#code" /></svg>
+              <strong>개발자</strong><span>담당 저장소에 SBOM을 올리고 취약점 조치를 상신합니다.</span>
+            </a>
+            <a href="guide/#role-project">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#flow" /></svg>
+              <strong>프로젝트 관리자</strong><span>저장소 담당자를 관리하고 내게 온 결재를 처리합니다.</span>
+            </a>
+            <a href="guide/#role-organization">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#shield" /></svg>
+              <strong>관계사 관리자</strong><span>보안 담당자로서 소속 관계사의 위험과 알림 규칙을 관리합니다.</span>
+            </a>
+            <a href="guide/#role-admin">
+              <svg class="i" aria-hidden="true"><use href="assets/icons.svg#people" /></svg>
+              <strong>시스템 관리자</strong><span>관계사·계정·권한을 설정하고 전체 운영 현황을 확인합니다.</span>
+            </a>
+          </nav>
+          <nav class="guide-shortcuts" aria-label="업무별 사용법">
+            <a href="guide/#approvals">결재 상신하기</a>
+            <a href="guide/#review">승인·반려하기</a>
+            <a href="guide/#glossary">기술·업무 용어 사전</a>
+          </nav>
         </div>
       </section>
     </main>
