@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0b16" />
+    <title>OSS Wizard | 오픈소스 취약점, 영향부터 조치까지</title>
+    <meta
+      name="description"
+      content="SBOM으로 설치 패키지를 확인하고 취약점의 영향과 대응을 관리하는 OSS Wizard. 제품 화면을 체험하고 사용자 매뉴얼을 읽어보세요."
+    />
+    <meta property="og:title" content="OSS Wizard · 오픈소스 보안 관리" />
+    <meta
+      property="og:description"
+      content="SBOM에서 발견한 의존성을 실제 저장소의 취약점 대응까지 연결합니다."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://oss-wizard.github.io/" />
+    <meta
+      property="og:image"
+      content="https://oss-wizard.github.io/assets/dependency-stack.webp"
+    />
+    <link rel="icon" href="assets/logo.svg" />
+    <link
+      rel="preload"
+      href="assets/pretendard.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header home-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="OSS Wizard 홈"
+          ><img src="assets/logo.svg" width="34" height="34" alt="" />OSS
+          <span>Wizard</span></a
+        >
+        <nav class="primary-nav" aria-label="주 메뉴">
+          <a href="#features">핵심 기능</a><a href="#tour">제품 화면</a
+          ><a href="guide/">사용 매뉴얼</a>
+        </nav>
+        <a class="header-guide" href="#tour" id="start-tour"
+          ><svg class="i small"><use href="assets/icons.svg#play" /></svg
+          ><span>데모 재생</span></a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow hero-kicker">
+              <span class="kicker-line"></span> SOFTWARE SUPPLY CHAIN SECURITY
+            </div>
+            <h1 id="hero-title">
+              오픈소스 취약점,<br /><em>영향부터 조치까지.</em>
+            </h1>
+            <p>
+              SBOM에 기록된 패키지와 보안 공지를 연결합니다.<br
+                class="wide-only"
+              />
+              영향을 받는 저장소, 설치 버전, 담당자의 조치 이력을 한곳에서
+              확인하세요.
+            </p>
+            <div class="actions">
+              <a class="button lime" href="#tour"
+                ><svg class="i small"><use href="assets/icons.svg#play" /></svg
+                >제품 둘러보기</a
+              ><a class="button ghost" href="guide/"
+                ><svg class="i"><use href="assets/icons.svg#book" /></svg>사용
+                매뉴얼</a
+              >
+            </div>
+          </div>
+          <figure
+            class="hero-art"
+            aria-label="SBOM의 패키지와 취약점, 영향 저장소가 연결되는 구조"
+          >
+            <img
+              src="assets/dependency-stack.webp"
+              alt=""
+              width="1344"
+              height="896"
+              fetchpriority="high"
+            />
+            <figcaption class="art-key"><span></span> 의존 관계</figcaption>
+          </figure>
+        </div>
+        <div class="hero-strip">
+          <div class="wrap strip-inner">
+            <div>
+              <span class="strip-label">입력 표준</span
+              ><strong>CycloneDX</strong><i></i><strong>SPDX</strong>
+            </div>
+            <div>
+              <span class="strip-label">취약점 데이터</span><strong>OSV</strong
+              ><i></i><strong>CISA KEV</strong><i></i
+              ><strong>FIRST EPSS</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tour" class="tour section" aria-labelledby="tour-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">
+                <span class="kicker-line"></span> PRODUCT TOUR
+              </div>
+              <h2 id="tour-title">화면으로 만나는 OSS Wizard</h2>
+            </div>
+            <p>
+              실제 포털에 예시 데이터를 담았습니다.<br /> 화면을 선택해 담당자의
+              업무 흐름을 따라가세요.
+            </p>
+          </div>
+          <div class="tour-tabs" role="tablist" aria-label="제품 화면 선택">
+            <button
+              id="tab-dashboard"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tour-panel"
+              data-view="dashboard"
+            >
+              <svg class="i"><use href="assets/icons.svg#grid" /></svg>대시보드
+            </button>
+            <button
+              id="tab-sbom"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tour-panel"
+              data-view="sbom"
+            >
+              <svg class="i"><use href="assets/icons.svg#layers" /></svg>SBOM
+              관리
+            </button>
+            <button
+              id="tab-detail"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tour-panel"
+              data-view="detail"
+            >
+              <svg class="i"><use href="assets/icons.svg#scope" /></svg>취약점
+              분석
+            </button>
+            <button
+              id="tab-response"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tour-panel"
+              data-view="response"
+            >
+              <svg class="i"><use href="assets/icons.svg#flow" /></svg>대응·결재
+            </button>
+            <button
+              id="tab-chat"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tour-panel"
+              data-view="chat"
+            >
+              <svg class="i"><use href="assets/icons.svg#chat" /></svg>AI 챗봇
+            </button>
+            <button
+              id="tab-notifications"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tour-panel"
+              data-view="notifications"
+            >
+              <svg class="i"><use href="assets/icons.svg#bell" /></svg>알림
+            </button>
+          </div>
+          <div
+            class="tour-panel"
+            id="tour-panel"
+            role="tabpanel"
+            aria-labelledby="tab-dashboard"
+          >
+            <div class="tour-info">
+              <span class="screen-type" id="tour-type">대시보드</span>
+              <h3 id="tour-name">지금 확인할<br /> 위험을 한눈에</h3>
+              <p id="tour-description">
+                심각도 분포와 월별 추이를 살펴보고, 영향이 큰 저장소부터
+                확인합니다.
+              </p>
+              <a class="text-link" id="tour-link" href="guide/#dashboard"
+                ><svg class="i"><use href="assets/icons.svg#book" /></svg>이
+                화면 사용법</a
+              >
+              <div class="tour-controls">
+                <button
+                  class="icon-button"
+                  id="tour-play"
+                  type="button"
+                  aria-label="제품 화면 자동 재생"
+                  aria-pressed="false"
+                >
+                  <svg class="i small">
+                    <use href="assets/icons.svg#play" />
+                  </svg>
+                </button>
+                <span id="tour-position">1 / 6</span
+                ><span class="tour-track"
+                  ><span id="tour-progress"></span
+                ></span>
+              </div>
+            </div>
+            <div class="screen-stage">
+              <div class="screen-bar">
+                <span class="screen-dot"></span
+                ><span id="screen-caption">실제 화면 · 예시 데이터</span>
+                <div class="stage-buttons">
+                  <button
+                    class="icon-button"
+                    id="tour-theme"
+                    aria-label="다크 화면 보기"
+                    title="다크 화면 보기"
+                  >
+                    <svg class="i">
+                      <use href="assets/icons.svg#moon" />
+                    </svg></button
+                  ><button
+                    class="icon-button"
+                    id="tour-expand"
+                    aria-label="화면 확대"
+                    title="화면 확대"
+                  >
+                    <svg class="i"><use href="assets/icons.svg#expand" /></svg>
+                  </button>
+                </div>
+              </div>
+              <button
+                class="shot-button"
+                type="button"
+                id="tour-shot"
+                aria-label="대시보드 화면 확대"
+              >
+                <img
+                  id="tour-image"
+                  width="2160"
+                  height="1257"
+                  loading="lazy"
+                  src="assets/screens/dashboard-light.webp"
+                  alt="저장소별 취약점 현황과 추이를 보여주는 대시보드"
+                />
+              </button>
+            </div>
+          </div>
+          <noscript
+            ><p>
+              <a href="guide/">스크립트 없이 모든 화면과 사용법 보기</a>
+            </p></noscript
+          >
+        </div>
+      </section>
+
+      <section
+        class="features section"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">
+                <span class="kicker-line"></span> CORE FEATURES
+              </div>
+              <h2 id="features-title">보안 공지가 업무로 이어지는 과정</h2>
+            </div>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="feature-visual package-art" aria-hidden="true">
+                <div class="package-line">
+                  <svg class="i"><use href="assets/icons.svg#cube" /></svg
+                  ><b>log4j-core</b><code>2.14.1</code>
+                </div>
+                <div class="package-line sub">
+                  <svg class="i"><use href="assets/icons.svg#layers" /></svg
+                  ><span>Maven</span><span class="mini-chip">SBOM</span>
+                </div>
+              </div>
+              <h3>설치 근거로 영향 확인</h3>
+              <p>
+                패키지 이름과 설치 버전을 공지의 영향 범위와 대조합니다. 소스
+                패키지나 배포판 근거가 부족하면 확인이 필요한 상태로 표시합니다.
+              </p>
+              <a href="guide/#upload">SBOM 등록과 확인</a>
+            </article>
+            <article class="feature">
+              <div class="feature-visual priority-art" aria-hidden="true">
+                <div class="signal"><span>심각도</span><b>CRITICAL</b></div>
+                <div class="signal"><span>KEV</span><b>등재</b></div>
+                <div class="signal"><span>EPSS</span><i></i></div>
+              </div>
+              <h3>대응 우선순위 판단</h3>
+              <p>
+                기술적 심각도, 실제 악용 목록인 KEV, 향후 악용 확률인 EPSS를
+                함께 읽고 우리 저장소의 조치 순서를 정합니다.
+              </p>
+              <a href="guide/#vulnerabilities">취약점 지표 읽기</a>
+            </article>
+            <article class="feature">
+              <div class="feature-visual timeline-art" aria-hidden="true">
+                <div><i></i><span>상신</span></div>
+                <div><i></i><span>검토</span></div>
+                <div><i></i><span>결재</span></div>
+              </div>
+              <h3>검토와 조치 이력 연결</h3>
+              <p>
+                담당자는 조치 상태와 예외 사유를 기록합니다. 결재자는 신청
+                근거와 AI 검토 의견을 함께 보고 최종 결정을 남깁니다.
+              </p>
+              <a href="guide/#approvals">결재 흐름 살펴보기</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="guide-callout">
+        <div class="wrap callout-inner">
+          <div>
+            <div class="eyebrow">
+              <span class="kicker-line"></span> USER GUIDE
+            </div>
+            <h2>처음 사용하는 분이라면</h2>
+            <p>저장소 등록부터 첫 SBOM 업로드까지, 화면을 보며 시작하세요.</p>
+          </div>
+          <a class="button lime" href="guide/"
+            ><svg class="i"><use href="assets/icons.svg#book" /></svg>사용
+            매뉴얼 열기</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="./"
+          ><img src="assets/logo.svg" width="28" height="28" alt="" />OSS
+          <span>Wizard</span></a
+        >
+        <nav aria-label="하단 메뉴">
+          <a href="#features">핵심 기능</a><a href="#tour">제품 화면</a
+          ><a href="guide/">사용 매뉴얼</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog class="lightbox" id="image-dialog" aria-labelledby="dialog-title">
+      <div class="lightbox-bar">
+        <strong id="dialog-title">화면 확대</strong
+        ><span class="pan-hint">밀어서 보기</span>
+        <button class="icon-button dialog-theme" aria-label="다크 화면 보기">
+          <svg class="i"><use href="assets/icons.svg#moon" /></svg>
+        </button>
+        <button class="icon-button" data-close-dialog aria-label="닫기">
+          <svg class="i"><use href="assets/icons.svg#close" /></svg>
+        </button>
+      </div>
+      <div class="lightbox-scroll"><img id="dialog-image" alt="" /></div>
+    </dialog>
+  </body>
+</html>

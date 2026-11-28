@@ -1,0 +1,343 @@
+.guide-intro {
+  background: linear-gradient(105deg, #f8f6fd 8%, #eee7f8);
+  border-bottom: 1px solid #e3dced;
+}
+.intro-flex {
+  min-height: 222px;
+  padding-block: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+.guide-intro h1 {
+  font-size: clamp(2.45rem, 4.4vw, 3.9rem);
+  letter-spacing: -0.075em;
+  margin: 12px 0 7px;
+}
+.guide-intro p {
+  color: #5e586d;
+  font-size: 1.09rem;
+}
+.guide-search {
+  width: min(30%, 338px);
+  min-width: 220px;
+  position: relative;
+}
+.guide-search label,
+.mobile-toc label {
+  display: block;
+  font-size: 0.87rem;
+  font-weight: 640;
+  margin-bottom: 6px;
+}
+.guide-search > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #cfc5de;
+  border-radius: 8px;
+  padding: 0 13px;
+}
+.guide-search input {
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  font-size: 0.97rem;
+}
+.guide-search input:focus-visible {
+  outline: 0;
+}
+.guide-search > div:focus-within {
+  outline: 2px solid #8965ed;
+  outline-offset: 2px;
+}
+.guide-search .i {
+  color: #6e6081;
+}
+#search-status {
+  position: absolute;
+  top: 100%;
+  font-size: 0.82rem;
+  color: #584374;
+  font-weight: 600;
+}
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(176px, 224px) minmax(0, 810px);
+  column-gap: clamp(34px, 7vw, 110px);
+  padding-top: 42px;
+  padding-bottom: 65px;
+  justify-content: start;
+}
+.guide-sidebar {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--header) + 24px);
+  max-height: calc(100dvh - var(--header) - 48px);
+  overflow: auto;
+}
+.toc h2 {
+  font-size: 0.94rem;
+  margin: 0 0 10px 12px;
+  letter-spacing: -0.02em;
+}
+.toc a {
+  display: block;
+  padding: 7px 12px;
+  margin: 1px 0;
+  border-left: 2px solid transparent;
+  color: #625d6c;
+  font-size: 0.94rem;
+  border-radius: 0 4px 4px 0;
+}
+.toc a:hover {
+  color: var(--violet);
+}
+.toc a[aria-current] {
+  background: #f2edf9;
+  border-left-color: #8164ae;
+  color: #583b90;
+  font-weight: 650;
+}
+.mobile-toc {
+  display: none;
+}
+.chapters {
+  min-width: 0;
+}
+.guide-article {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 5px;
+}
+.guide-article:first-of-type {
+  padding-top: 0;
+}
+.guide-article h2,
+#empty-search h2 {
+  font-size: clamp(1.8rem, 2.7vw, 2.42rem);
+  letter-spacing: -0.06em;
+  font-weight: 720;
+}
+.guide-article h3 {
+  font-size: 1.18rem;
+  font-weight: 720;
+  margin: 24px 0 8px;
+}
+.guide-article p,
+.guide-article li,
+.guide-article dd {
+  color: #504b5b;
+  line-height: 1.75;
+}
+.guide-article strong {
+  color: #332d3f;
+  font-weight: 650;
+}
+.guide-article p {
+  margin: 10px 0;
+}
+.guide-article .lead {
+  font-size: 1.08rem;
+}
+.guide-article ol,
+.guide-article ul {
+  margin: 12px 0 16px;
+  padding-left: 1.5em;
+}
+.guide-article li {
+  padding-left: 0.17em;
+  margin: 6px 0;
+}
+.guide-article li::marker {
+  color: #7a58a6;
+  font-weight: 650;
+}
+.guide-article p a,
+.back-tour {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #614299;
+  font-weight: 600;
+}
+.role-list {
+  border-block: 1px solid var(--rule);
+  margin: 17px 0;
+}
+.role-list div {
+  display: grid;
+  grid-template-columns: minmax(115px, 26%) 1fr;
+  gap: 14px;
+  padding: 12px;
+}
+.role-list div + div {
+  border-top: 1px solid var(--rule);
+}
+.role-list dt {
+  font-weight: 660;
+  color: #423651;
+}
+.role-list dd {
+  margin: 0;
+}
+.guide-note {
+  padding: 13px 16px;
+  border-left: 3px solid #9277b9;
+  background: #f6f3fb;
+  border-radius: 0 6px 6px 0;
+}
+.guide-article pre {
+  border-radius: 9px;
+  background: #221d2e;
+  color: #f2ebfd;
+  padding: 18px;
+  overflow-x: auto;
+  line-height: 1.65;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  tab-size: 2;
+}
+.manual-shot {
+  margin: 17px 0 0;
+  min-width: 0;
+}
+.manual-shot a {
+  display: block;
+  border: 1px solid #ddd7e6;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #f4f3f8;
+}
+.manual-shot img {
+  height: auto;
+  width: 100%;
+  transition: filter 0.2s;
+}
+.manual-shot a:hover img {
+  filter: brightness(0.965);
+}
+.manual-shot figcaption {
+  font-size: 0.79rem;
+  color: #696273;
+  margin-top: 5px;
+}
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.question-example {
+  background: #f6f3fa;
+  border: 1px solid #e7deef;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin: 10px 0;
+}
+.question-example strong {
+  font-size: 0.85rem;
+  color: #65468e;
+}
+.question-example p {
+  margin: 3px 0 0;
+}
+.guide-article details {
+  border-block-end: 1px solid var(--rule);
+  padding: 13px 0;
+}
+.guide-article summary {
+  font-weight: 620;
+  cursor: pointer;
+}
+.guide-article details p {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.back-tour {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 26px;
+}
+#empty-search {
+  padding: 25px 0;
+}
+#empty-search p {
+  margin-block: 8px 15px;
+}
+.clear-button {
+  border: 1px solid #8973a6;
+  border-radius: 6px;
+  background: #f6f3fb;
+  color: #533d70;
+  padding: 8px 13px;
+}
+@media (max-width: 760px) {
+  .intro-flex {
+    display: block;
+    padding-block: 32px 37px;
+  }
+  .guide-intro p {
+    font-size: 1rem;
+  }
+  .guide-search {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 17px;
+  }
+  .guide-layout {
+    display: block;
+    padding-top: 12px;
+  }
+  .guide-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 20px;
+  }
+  .toc {
+    display: none;
+  }
+  .mobile-toc {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 8px 0 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .mobile-toc label {
+    margin: 0;
+  }
+  .mobile-toc select {
+    appearance: none;
+    min-width: 0;
+    flex: 1;
+    padding: 8px 34px 8px 11px;
+    border: 1px solid #d7cfdf;
+    border-radius: 6px;
+    background: #fff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%235d536b' stroke-width='1.5'/%3E%3C/svg%3E")
+      no-repeat right 12px center;
+  }
+  .guide-article {
+    padding-block: 28px;
+  }
+  .role-list div {
+    padding: 10px 0;
+    gap: 10px;
+  }
+  .role-list dt {
+    font-size: 0.93rem;
+  }
+  .shot-pair {
+    gap: 8px;
+  }
+  .guide-article pre {
+    padding: 13px;
+    font-size: 0.82rem;
+  }
+}

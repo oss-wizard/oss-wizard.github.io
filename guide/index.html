@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0c19" />
+    <title>사용 매뉴얼 | OSS Wizard</title>
+    <meta
+      name="description"
+      content="계정과 권한, 저장소 등록, SBOM 생성과 업로드, 취약점 조치, 결재, AI 챗봇과 알림 사용법을 실제 포털 화면으로 확인하세요."
+    />
+    <link rel="icon" href="../assets/logo.svg" />
+    <link
+      rel="preload"
+      href="../assets/pretendard.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../site.css" />
+    <link rel="stylesheet" href="guide.css" />
+    <script src="../site.js" defer></script>
+  </head>
+  <body class="guide-page">
+    <a class="skip" href="#guide-main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="OSS Wizard 홈"
+          ><img src="../assets/logo.svg" width="34" height="34" alt="" />OSS
+          <span>Wizard</span></a
+        >
+        <nav class="primary-nav" aria-label="주 메뉴">
+          <a href="../#features">핵심 기능</a><a href="../#tour">제품 화면</a
+          ><a href="./" aria-current="page">사용 매뉴얼</a>
+        </nav>
+        <a class="header-guide" href="../#tour"
+          ><svg class="i small"><use href="../assets/icons.svg#play" /></svg
+          >제품 둘러보기</a
+        >
+      </div>
+    </header>
+    <main id="guide-main">
+      <section class="guide-intro">
+        <div class="wrap intro-flex">
+          <div>
+            <div class="eyebrow">
+              <span class="kicker-line"></span> USER GUIDE
+            </div>
+            <h1>사용 매뉴얼</h1>
+            <p>
+              처음 등록하는 저장소부터 취약점 조치까지, 필요한 업무를
+              찾아보세요.
+            </p>
+          </div>
+          <div class="guide-search">
+            <label for="guide-search">매뉴얼 검색</label>
+            <div>
+              <svg class="i"><use href="../assets/icons.svg#search" /></svg
+              ><input
+                id="guide-search"
+                type="search"
+                autocomplete="off"
+                placeholder="패키지 버전, 예외 신청, 알림…"
+              />
+            </div>
+            <span id="search-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <div class="wrap guide-layout">
+        <aside class="guide-sidebar">
+          <nav aria-label="매뉴얼 목차" class="toc">
+            <h2>목차</h2>
+            <a href="#start">계정과 조회 범위</a
+            ><a href="#dashboard">대시보드</a
+            ><a href="#repositories">저장소 등록</a
+            ><a href="#upload">SBOM 생성·업로드</a>
+            <a href="#vulnerabilities">취약점과 위험 지표</a
+            ><a href="#response">취약점 조치</a
+            ><a href="#approvals">결재와 AI 검토</a><a href="#chat">AI 챗봇</a>
+            <a href="#notifications">알림과 수신 설정</a
+            ><a href="#troubleshooting">자주 막히는 상황</a>
+          </nav>
+          <div class="mobile-toc">
+            <label for="mobile-toc">목차</label
+            ><select id="mobile-toc">
+              <option value="start">계정과 조회 범위</option>
+              <option value="dashboard">대시보드</option>
+              <option value="repositories">저장소 등록</option>
+              <option value="upload">SBOM 생성·업로드</option>
+              <option value="vulnerabilities">취약점과 위험 지표</option>
+              <option value="response">취약점 조치</option>
+              <option value="approvals">결재와 AI 검토</option>
+              <option value="chat">AI 챗봇</option>
+              <option value="notifications">알림과 수신 설정</option>
+              <option value="troubleshooting">자주 막히는 상황</option>
+            </select>
+          </div>
+        </aside>
+        <div class="chapters">
+          <div id="empty-search" hidden>
+            <h2>일치하는 항목이 없습니다</h2>
+            <p>‘저장소’, ‘SBOM’, ‘결재’처럼 짧은 단어로 다시 찾아보세요.</p>
+            <button id="clear-search" class="clear-button">
+              전체 매뉴얼 보기
+            </button>
+          </div>
+          <section
+            id="start"
+            class="guide-article"
+            data-keywords="로그인 접근 권한 가입 사용자 개발자 보안 담당자 프로젝트 관리자"
+          >
+            <h2>계정과 조회 범위</h2>
+            <p class="lead">
+              조직에서 발급받은 계정으로 포털에 로그인합니다. 같은 공지를
+              열더라도 계정에 따라 보이는 내부 저장소가 달라집니다.
+            </p>
+            <dl class="role-list">
+              <div>
+                <dt>개발자 · 프로젝트 관리자</dt>
+                <dd>
+                  담당자로 연결된 저장소에서 SBOM과 매칭된 취약점을 확인합니다.
+                </dd>
+              </div>
+              <div>
+                <dt>보안 담당자</dt>
+                <dd>소속 관계사의 저장소와 대응 현황을 확인합니다.</dd>
+              </div>
+              <div>
+                <dt>시스템 관리자</dt>
+                <dd>
+                  전체 범위에서 관계사, 사용자, 권한과 운영 설정을 관리합니다.
+                </dd>
+              </div>
+            </dl>
+            <p class="guide-note">
+              처음 사용한다면 <a href="#repositories">저장소 등록</a>,
+              <a href="#upload">SBOM 업로드</a>,
+              <a href="#response">취약점 조치</a> 순으로 살펴보세요. 이 매뉴얼의
+              화면에는 예시 데이터를 사용했습니다.
+            </p>
+          </section>
+          <section id="dashboard" class="guide-article">
+            <h2>대시보드</h2>
+            <p class="lead">
+              조회 가능한 자산의 위험 분포와 변화 추이를 한곳에서 확인합니다.
+            </p>
+            <ol>
+              <li>상단 요약에서 치명적·높음 등 심각도별 건수를 확인합니다.</li>
+              <li>
+                월별 추이와 영향 저장소 순위를 보고 먼저 확인할 저장소를
+                고릅니다.
+              </li>
+              <li>
+                구체적인 패키지 버전과 조치 상태는 해당 저장소의 SBOM 관리
+                화면에서 확인합니다.
+              </li>
+            </ol>
+            <figure class="manual-shot">
+              <a
+                href="../assets/screens/dashboard-light.webp"
+                data-screenshot="대시보드"
+                ><img
+                  loading="lazy"
+                  src="../assets/screens/dashboard-light.webp"
+                  width="2160"
+                  height="1257"
+                  alt="심각도 카드와 영향 저장소 순위가 표시된 대시보드"
+              /></a>
+              <figcaption>대시보드 · 이미지를 눌러 확대</figcaption>
+            </figure>
+          </section>
+          <section
+            id="repositories"
+            class="guide-article"
+            data-keywords="프로젝트 관계사 담당자 저장소 생성"
+          >
+            <h2>저장소 등록</h2>
+            <p class="lead">
+              저장소는 설치 패키지와 조치 담당자를 연결하는 단위입니다.
+            </p>
+            <ol>
+              <li>
+                <strong>저장소 관리</strong> 메뉴에서 저장소 목록을 열고 기존
+                등록 여부를 확인합니다.
+              </li>
+              <li>
+                등록 권한이 있으면 새 저장소에 프로젝트명과 관계사, 담당자 등
+                필수 정보를 입력합니다.
+              </li>
+              <li>
+                결재 대상으로 접수된 경우 <strong>결재함</strong>에서 처리
+                상태를 확인합니다. 사용할 저장소의 <strong>SBOM</strong>으로
+                이동합니다.
+              </li>
+            </ol>
+            <figure class="manual-shot">
+              <a
+                href="../assets/screens/repositories-light.webp"
+                data-screenshot="저장소 관리"
+                ><img
+                  loading="lazy"
+                  src="../assets/screens/repositories-light.webp"
+                  width="2160"
+                  height="1257"
+                  alt="저장소별 담당자, 최근 수집일과 SBOM 이동 버튼"
+              /></a>
+              <figcaption>저장소 관리 · 이미지를 눌러 확대</figcaption>
+            </figure>
+          </section>
+          <section
+            id="upload"
+            class="guide-article"
+            data-keywords="Syft npm Maven Gradle PyPI RPM Debian Alpine SPDX CycloneDX SBOM 관리 의존성 버전 데이터 미수집 원본 소스 패키지 epoch PURL"
+          >
+            <h2>SBOM 생성·업로드</h2>
+            <p class="lead">
+              배포하는 이미지나 실제 설치 디렉터리를 기준으로 인벤토리를
+              만드세요. 생성 단계에서 빠진 패키지는 포털에서도 매칭할 수
+              없습니다.
+            </p>
+            <h3>Syft로 파일 만들기</h3>
+            <p>
+              아래 예시에서 이미지명 또는 경로를 실제 분석 대상으로 바꿉니다.
+              설치된 npm 패키지가 있고 lockfile이 없는 디렉터리는 설치 패키지
+              탐색 옵션을 추가합니다.
+            </p>
+            <pre><code># 컨테이너 이미지를 CycloneDX JSON으로 저장
+syft scan my-app:1.0 -o cyclonedx-json=sbom.cdx.json
+
+# 설치 디렉터리에서 node_modules도 조사해 SPDX JSON으로 저장
+syft scan dir:./app --select-catalogers +javascript-package-cataloger \
+  -o spdx-json=sbom.spdx.json</code></pre>
+            <p>
+              생성 후 대표 패키지 하나의 이름·버전·PURL이 파일에 있는지
+              확인합니다. RPM이나 Debian 패키지는 배포판 릴리스, 소스 패키지,
+              epoch 등 생성 도구가 제공한 메타데이터를 유지하세요.
+              <a href="https://oss.anchore.com/docs/guides/sbom/catalogers/"
+                >Syft 패키지 탐색 안내</a
+              >
+            </p>
+            <h3>포털에 올리고 결과 확인하기</h3>
+            <ol>
+              <li>
+                대상 저장소의 <strong>SBOM 관리</strong>에서 수동 업로드를
+                선택합니다. 지원 형식은
+                <strong>CycloneDX JSON, SPDX JSON</strong>이며 한 파일은 최대
+                <strong>10 MiB</strong>입니다.
+              </li>
+              <li>
+                <strong>수집 이력</strong>에서 접수 상태를 확인합니다. 결재가
+                활성화되어 있으면 상신·승인을 거친 뒤 매칭이 시작됩니다.
+              </li>
+              <li>
+                <strong>의존성 목록</strong>에서 패키지명·설치
+                버전·생태계·심각도별 건수를 엽니다.
+                <strong>취약점 조치</strong> 탭에서는 승인·매칭을 마친 최신
+                SBOM의 개별 항목을 확인합니다.
+              </li>
+            </ol>
+            <figure class="manual-shot">
+              <a
+                href="../assets/screens/sbom-light.webp"
+                data-screenshot="SBOM 관리"
+                ><img
+                  loading="lazy"
+                  src="../assets/screens/sbom-light.webp"
+                  width="2160"
+                  height="1257"
+                  alt="SBOM 관리의 의존성 목록과 취약점 조치, 수집 이력 탭"
+              /></a>
+              <figcaption>SBOM 관리 · 이미지를 눌러 확대</figcaption>
+            </figure>
+          </section>
+          <section
+            id="vulnerabilities"
+            class="guide-article"
+            data-keywords="CVE GHSA CVSS CISA KEV FIRST EPSS 세부 정보 AI 요약 원문 수정 버전"
+          >
+            <h2>취약점과 위험 지표</h2>
+            <p class="lead">
+              <strong>취약점 목록</strong>에서 CVE/GHSA 또는 패키지명으로 검색한
+              뒤 공지 식별자를 선택합니다.
+            </p>
+            <dl class="role-list">
+              <div>
+                <dt>심각도 · CVSS</dt>
+                <dd>
+                  취약점의 기술적 영향을 나타냅니다. 상세 화면의 공지와 점수
+                  근거를 함께 읽습니다.
+                </dd>
+              </div>
+              <div>
+                <dt>KEV</dt>
+                <dd>
+                  CISA가 실제 악용을 확인한 취약점 목록의 등재 여부입니다.
+                  마지막 수집 시각을 확인합니다.
+                </dd>
+              </div>
+              <div>
+                <dt>EPSS</dt>
+                <dd>
+                  FIRST가 추정한 향후 30일 내 실제 악용 확률입니다. 점수
+                  0.00997은 화면에서 0.997%로 표시됩니다. 자료가 없으면 확률을
+                  단정할 수 없습니다.
+                </dd>
+              </div>
+            </dl>
+            <p>
+              상세 화면에서는 영향 패키지, 설치 버전, 해당 공지의 수정 버전과
+              원문을 대조합니다. AI 요약에 근거 보정 안내가 있으면 버전 문장과
+              원문을 다시 확인하세요.
+              <a
+                href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+                >CISA KEV</a
+              >
+              · <a href="https://www.first.org/epss/">FIRST EPSS</a>
+            </p>
+            <div class="shot-pair">
+              <figure class="manual-shot">
+                <a
+                  href="../assets/screens/vulnerabilities-light.webp"
+                  data-screenshot="취약점 목록"
+                  ><img
+                    loading="lazy"
+                    src="../assets/screens/vulnerabilities-light.webp"
+                    width="2160"
+                    height="1257"
+                    alt="CVE별 심각도, KEV와 EPSS가 있는 취약점 목록"
+                /></a>
+                <figcaption>취약점 목록 · 확대</figcaption>
+              </figure>
+              <figure class="manual-shot">
+                <a
+                  href="../assets/screens/detail-light.webp"
+                  data-screenshot="취약점 상세"
+                  ><img
+                    loading="lazy"
+                    src="../assets/screens/detail-light.webp"
+                    width="2160"
+                    height="1257"
+                    alt="해당 공지의 요약과 수정 버전 근거를 보여주는 상세 화면"
+                /></a>
+                <figcaption>취약점 상세 · 확대</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section
+            id="response"
+            class="guide-article"
+            data-keywords="미조치 예외 조치중 상태 변경 이력 담당자 상신"
+          >
+            <h2>취약점 조치</h2>
+            <p class="lead">
+              <strong>대응 상태 관리</strong>에서 설치 패키지와 저장소 단위로
+              조치 상태를 추적합니다.
+            </p>
+            <ol>
+              <li>
+                CVE, 패키지 또는 저장소로 검색하고 상태 필터로 대상을 좁힙니다.
+              </li>
+              <li>
+                행에서 설치 버전·심각도·현재 상태를 확인한 후
+                <strong>상태 변경</strong>을 선택합니다. 결재가 필요한 항목은
+                선택해 상신합니다.
+              </li>
+              <li>
+                <strong>이력</strong>에서 변경 시점과 상태를 확인합니다. 같은
+                CVE도 설치 패키지와 저장소에 따라 여러 매칭이 있을 수 있습니다.
+              </li>
+            </ol>
+            <figure class="manual-shot">
+              <a
+                href="../assets/screens/response-light.webp"
+                data-screenshot="대응 상태 관리"
+                ><img
+                  loading="lazy"
+                  src="../assets/screens/response-light.webp"
+                  width="2160"
+                  height="1257"
+                  alt="패키지와 저장소별 현재 상태 및 변경 이력"
+              /></a>
+              <figcaption>대응 상태 관리 · 이미지를 눌러 확대</figcaption>
+            </figure>
+          </section>
+          <section
+            id="approvals"
+            class="guide-article"
+            data-keywords="예외 신청 만료일 재요청 승인 반려 AI 검토 재검토 결재함"
+          >
+            <h2>결재와 AI 검토</h2>
+            <p class="lead">
+              신청자는 <strong>내 신청</strong>에서 진행 상황을 확인하고, 지정된
+              결재자는 받은 요청을 열어 근거를 검토합니다.
+            </p>
+            <ol>
+              <li>
+                신청 유형과 대상 저장소·SBOM·취약점 매칭을 확인합니다. 예외
+                신청에는 만료일과 사유, 보완 조치를 적습니다.
+              </li>
+              <li>
+                AI 검토가 켜져 있으면 의견에서 근거와 추가 확인 사항을 읽습니다.
+                입력이나 정책이 바뀌어 재검토가 필요하면 대기 중인 요청에서
+                권한에 따라 검토를 다시 요청합니다.
+              </li>
+              <li>
+                지정된 결재자가 실제 배포 상태와 신청 근거를 확인한 뒤 승인 또는
+                반려합니다.
+              </li>
+            </ol>
+            <figure class="manual-shot">
+              <a
+                href="../assets/screens/approvals-light.webp"
+                data-screenshot="결재함"
+                ><img
+                  loading="lazy"
+                  src="../assets/screens/approvals-light.webp"
+                  width="2160"
+                  height="1257"
+                  alt="유형과 상태별로 결재 요청을 확인하는 결재함"
+              /></a>
+              <figcaption>결재함 · 이미지를 눌러 확대</figcaption>
+            </figure>
+          </section>
+          <section
+            id="chat"
+            class="guide-article"
+            data-keywords="AI 검색 챗봇 질문 질의 응답 저장소 범위 CVE GHSA"
+          >
+            <h2>AI 챗봇</h2>
+            <p class="lead">
+              <strong>AI 검색</strong>에서 질문합니다. 공개 공지 설명과 내부
+              저장소의 검출 현황을 각각 물을 수 있습니다.
+            </p>
+            <div class="question-example">
+              <strong>공지 이해</strong>
+              <p>“CVE-2021-44228에 대해 설명해 줘.”</p>
+            </div>
+            <div class="question-example">
+              <strong>내부 영향 확인</strong>
+              <p>
+                “내 담당 저장소 중 이 CVE가 검출된 곳과 설치 패키지 버전을 알려
+                줘.”
+              </p>
+            </div>
+            <p>
+              답변의 조회 범위, 패키지·설치 버전, 기준 시각을 확인하세요. 이름이
+              여러 패키지를 뜻하면 CVE/GHSA나 정확한 패키지 좌표를 함께
+              입력합니다. 내부 자산 조회에는 현재 계정 권한이 적용됩니다.
+            </p>
+            <figure class="manual-shot">
+              <a
+                href="../assets/screens/chat-light.webp"
+                data-screenshot="AI 챗봇"
+                ><img
+                  loading="lazy"
+                  src="../assets/screens/chat-light.webp"
+                  width="2160"
+                  height="1257"
+                  alt="담당 저장소의 설치 버전과 공지 식별자를 제시한 대화 예시"
+              /></a>
+              <figcaption>AI 챗봇 · 이미지를 눌러 확대</figcaption>
+            </figure>
+          </section>
+          <section
+            id="notifications"
+            class="guide-article"
+            data-keywords="알림 설정 수신 이메일 발송 방해 금지 규칙 보안 담당자"
+          >
+            <h2>알림과 수신 설정</h2>
+            <p class="lead">
+              조직 규칙은 어떤 이벤트를 보낼지 결정하고, 개인 수신 설정은 내가
+              알림을 받는 방식을 조정합니다.
+            </p>
+            <ul>
+              <li>
+                <strong>조직 규칙</strong> 관리 권한이 있으면 대상
+                관계사·저장소, 이벤트 종류와 심각도, 수신자와 발송 시점을
+                확인합니다.
+              </li>
+              <li>
+                <strong>내 수신 설정</strong>에서 이메일 수신 여부와 방해 금지
+                시간을 확인합니다. 예상한 알림이 없으면 내게 적용되는 규칙도
+                함께 봅니다.
+              </li>
+            </ul>
+            <div class="shot-pair">
+              <figure class="manual-shot">
+                <a
+                  href="../assets/screens/notifications-light.webp"
+                  data-screenshot="알림 규칙"
+                  ><img
+                    loading="lazy"
+                    src="../assets/screens/notifications-light.webp"
+                    width="2160"
+                    height="1257"
+                    alt="이벤트와 대상에 따라 설정한 조직 알림 규칙"
+                /></a>
+                <figcaption>알림 규칙 · 확대</figcaption>
+              </figure>
+              <figure class="manual-shot">
+                <a
+                  href="../assets/screens/preferences-light.webp"
+                  data-screenshot="내 수신 설정"
+                  ><img
+                    loading="lazy"
+                    src="../assets/screens/preferences-light.webp"
+                    width="2160"
+                    height="1257"
+                    alt="개인 이메일 수신과 방해 금지 시간 설정"
+                /></a>
+                <figcaption>내 수신 설정 · 확대</figcaption>
+              </figure>
+            </div>
+          </section>
+          <section
+            id="troubleshooting"
+            class="guide-article"
+            data-keywords="매칭 0건 미수집 데이터 없음 미확인 자료 없음 매칭 누락 안 보임 권한 실패"
+          >
+            <h2>자주 막히는 상황</h2>
+            <details open>
+              <summary>패키지가 있는데 취약점이 0건으로 보입니다.</summary>
+              <p>
+                먼저 원본 SBOM에서 패키지·버전·PURL을 찾습니다. 포털에서는 해당
+                생태계의 공지 수집 상태와 소스 패키지·버전 판정 보류 표시를
+                확인하세요. 데이터 미수집이나 보류는 영향 여부가 아직 확인되지
+                않은 상태입니다.
+              </p>
+            </details>
+            <details>
+              <summary>의존성 목록과 조치 목록의 건수가 다릅니다.</summary>
+              <p>
+                같은 저장소와 스냅샷을 보고 있는지 확인합니다. 의존성 목록은
+                패키지별 집계이고, 조치 목록은 승인·매칭을 마친 최신 SBOM의
+                매칭별 행입니다. 검색 조건, 상태 필터와 페이지 순서도 함께
+                확인합니다.
+              </p>
+            </details>
+            <details>
+              <summary>기존 SBOM에서 빠진 패키지는 어떻게 복구하나요?</summary>
+              <p>
+                생성 대상과 탐색 옵션을 점검해 원본 인벤토리에 패키지가
+                포함되도록 한 뒤 새 SBOM을 올립니다. 업로드가 승인 대기라면
+                결재와 매칭 완료 상태까지 확인하세요.
+              </p>
+            </details>
+            <details>
+              <summary>다른 관계사의 저장소가 보이지 않습니다.</summary>
+              <p>
+                내 소속과 저장소 담당자 배정을 확인합니다. 필요한 업무 권한은
+                시스템 관리자에게 요청하세요. 공개 CVE 설명과 내부 저장소 조회는
+                조회 범위가 다릅니다.
+              </p>
+            </details>
+          </section>
+          <a class="back-tour" href="../#tour"
+            ><svg class="i small"><use href="../assets/icons.svg#play" /></svg
+            >제품 화면 둘러보기</a
+          >
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="../"
+          ><img src="../assets/logo.svg" width="28" height="28" alt="" />OSS
+          <span>Wizard</span></a
+        >
+        <nav aria-label="하단 메뉴">
+          <a href="../#features">핵심 기능</a><a href="../#tour">제품 화면</a
+          ><a href="#guide-main">매뉴얼 처음</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog class="lightbox" id="image-dialog" aria-labelledby="dialog-title">
+      <div class="lightbox-bar">
+        <strong id="dialog-title">화면 확대</strong
+        ><span class="pan-hint">밀어서 보기</span>
+        <button class="icon-button dialog-theme" aria-label="다크 화면 보기">
+          <svg class="i"><use href="../assets/icons.svg#moon" /></svg>
+        </button>
+        <button class="icon-button" data-close-dialog aria-label="닫기">
+          <svg class="i"><use href="../assets/icons.svg#close" /></svg>
+        </button>
+      </div>
+      <div class="lightbox-scroll"><img id="dialog-image" alt="" /></div>
+    </dialog>
+  </body>
+</html>
